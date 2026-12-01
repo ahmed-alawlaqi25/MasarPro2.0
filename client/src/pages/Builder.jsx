@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  AlignLeft,
   ArrowLeft,
   ArrowRight,
   Check,
@@ -20,6 +21,7 @@ import { useResumeDraft } from "../lib/useResumeDraft";
 import ImproveSummary from "../components/ImproveSummary";
 import ClassicTemplate from "../components/templates/ClassicTemplate";
 import ExecutiveTemplate from "../components/templates/ExecutiveTemplate";
+import MinimalTemplate from "../components/templates/MinimalTemplate";
 import ModernTemplate from "../components/templates/ModernTemplate";
 
 const accentColors = [
@@ -633,6 +635,12 @@ const ResumeEditor = ({ resumeId, userId, isDark = false }) => {
                             LayoutList,
                             t("modernTemplate"),
                             t("modernTemplateDesc"),
+                          ],
+                          [
+                            "minimal",
+                            AlignLeft,
+                            t("minimalTemplate"),
+                            t("minimalTemplateDesc"),
                           ],
                         ].map(([tplId, Icon, tplTitle, tplDesc]) => (
                           <button
@@ -1399,6 +1407,14 @@ const ResumeEditor = ({ resumeId, userId, isDark = false }) => {
                   t={t}
                   presentLabel={presentLabel}
                   contactDetails={contactDetails}
+                  hasEntryContent={hasEntryContent}
+                />
+              ) : currentTemplate === "minimal" ? (
+                <MinimalTemplate
+                  content={content}
+                  accentColor={accentColor}
+                  t={t}
+                  presentLabel={presentLabel}
                   hasEntryContent={hasEntryContent}
                 />
               ) : (
